@@ -20,8 +20,10 @@ public final class FacturacionTienda {
     private static final double JUBILADO = 0.15;
     /** Descuento para estudiantes (10 por ciento). */
     private static final double ESTUDIANTE = 0.10;
-	private static final int TIPO_NUMEROSO = 3;
-	private static final double FAMILIA_NUMEROSA = 0.10;
+    /** Codigo que identifica a un cliente VIP */
+    private static final int TIPO_VIP = 3;
+    /** Descuento para los clientes VIP */
+    private static final double VIP = 0.20;
 
     /**
      * Constructor privado, la clase solo tiene metodos estaticos
@@ -108,13 +110,13 @@ public final class FacturacionTienda {
      * @return subtotal con el descuento aplicado
      */
     private static double aplicarDescuento(final int tipoCliente,
-            double subtotal) {
+            final double subtotal) {
         if (tipoCliente == TIPO_ESTUDIANTE) {
             subtotal = subtotal - (subtotal * ESTUDIANTE);
         } else if (tipoCliente == TIPO_JUBILADO) {
             subtotal = subtotal - (subtotal * JUBILADO);
-        } else if (tipoCliente == TIPO_NUMEROSO) {
-        	subtotal = subtotal - (subtotal * FAMILIA_NUMEROSA)
+        } else if (tipoCliente == TIPO_VIP) {
+        	subtotal = subtotal - (subtotal * VIP);
         }
         return subtotal;
     }
