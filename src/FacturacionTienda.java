@@ -1,30 +1,36 @@
-public class FacturacionTienda {
+public final class FacturacionTienda {
 
-    public static void main(String[] args) {
-        // Prueba de funcionamiento:
-        // precioBase = 100.0, unidades = 2, tipoCliente = 1 (estudiante), conEnvio = true
-        double resultado = calc(100.0, 2, 1, true);
-        System.out.println("Importe total a pagar: " + resultado);
-    }
+	private FacturacionTienda() {
+		// Clase de utilidad: no se instancia
+	}
 
-    public static double calc(double p, int c, int t, boolean e) {
-        double subtotal = p * c;
+	public static void main(final String[] args) {
+		// Prueba de funcionamiento:
+		// precioBase = 100.0, unidades = 2,
+		// tipoCliente = 1 (estudiante), conEnvio = true
+		double resultado = calc(100.0, 2, 1, true);
+		System.out.println("Importe total a pagar: " + resultado);
+	}
 
-        // Descuento según tipo de cliente: 1 = Estudiante (10%), 2 = Jubilado (15%)
-        if (t == 1) {
-            subtotal = subtotal - (subtotal * 0.10);
-        } else if (t == 2) {
-            subtotal = subtotal - (subtotal * 0.15);
-        }
+	public static double calc(final double p, final int c, final int t, final boolean e) {
+		double subtotal = p * c;
 
-        // Recargo por gastos de envío urgente a domicilio
-        if (e) {
-            subtotal = subtotal + 4.95;
-        }
+		// Descuento según tipo de cliente:
+		// 1 = Estudiante (10%), 2 = Jubilado (15%)
+		if (t == 1) {
+			subtotal = subtotal - (subtotal * 0.10);
+		} else if (t == 2) {
+			subtotal = subtotal - (subtotal * 0.15);
+		}
 
-        // Impuesto general indirecto (IVA 21%)
-        double total = subtotal * 1.21;
+		// Recargo por gastos de envío urgente a domicilio
+		if (e) {
+			subtotal = subtotal + 4.95;
+		}
 
-        return total;
-    }
+		// Impuesto general indirecto
+		double total = subtotal * 1.21;
+
+		return total;
+	}
 }
