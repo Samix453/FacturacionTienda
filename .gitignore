@@ -1,0 +1,10 @@
+#hola gonzalo
+*.class
+bin/
+
+# Configuracion privada de eclipse q puede romper el proyecto
+.metadata/
+.settings/
+.idea/
+*.iml
+.vscode/
