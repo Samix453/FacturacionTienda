@@ -21,9 +21,9 @@ public final class FacturacionTienda {
     /** Descuento para estudiantes (10 por ciento). */
     private static final double ESTUDIANTE = 0.10;
     /** Codigo que identifica a un cliente VIP */
-    private static final int TIPO_VIP = 0;
+    private static final int TIPO_VIP = 3;
     /** Descuento para los clientes VIP */
-    private static final double VIP = 0;
+    private static final double VIP = 0.20;
 
     /**
      * Constructor privado, la clase solo tiene metodos estaticos
